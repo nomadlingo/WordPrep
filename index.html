@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WordPrep — NomadLingo</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #036e8c;
+    --light: #6bc4cf;
+    --bg: #f4f8f9;
+    --white: #ffffff;
+    --text: #1a2e35;
+    --text-mid: #4a6572;
+    --text-dim: #8fa8b0;
+    --border: #d0e5ea;
+    --surface: #eaf4f6;
+    --error: #c0392b;
+    --success: #27ae60;
+    --radius: 6px;
+    --shadow: 0 2px 12px rgba(3,110,140,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Raleway', 'Segoe UI', sans-serif;
+    font-weight: 300;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--white);
+    border-bottom: 3px solid var(--light);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(3,110,140,0.08);
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo-brand {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--dark);
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .logo-brand span { color: var(--light); }
+
+  .logo-tagline {
+    font-size: 10px;
+    font-weight: 300;
+    color: var(--text-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .product-badge {
+    background: linear-gradient(135deg, var(--dark), var(--light));
+    color: white;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 36px 24px 60px;
+  }
+
+  .page-title {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+    color: var(--text-mid);
+    font-weight: 300;
+    margin-bottom: 32px;
+    letter-spacing: 0.02em;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--dark);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title .dot {
+    width: 8px;
+    height: 8px;
+    background: var(--light);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* FORM */
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-mid);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  select, textarea, input[type="text"] {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23036e8c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  select:focus, textarea:focus, input[type="text"]:focus {
+    outline: none;
+    border-color: var(--light);
+    box-shadow: 0 0 0 3px rgba(107,196,207,0.15);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.5;
+  }
+
+  /* UPLOAD ZONE */
+  .upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 36px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    background: var(--surface);
+  }
+
+  .upload-zone:hover, .upload-zone.drag-over {
+    border-color: var(--light);
+    background: rgba(107,196,207,0.06);
+  }
+
+  .upload-zone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .upload-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .upload-label {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .upload-hint {
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .upload-hint strong {
+    color: var(--dark);
+    font-weight: 500;
+  }
+
+  .file-selected {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: rgba(107,196,207,0.10);
+    border: 1px solid var(--light);
+    border-radius: var(--radius);
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--dark);
+  }
+
+  .file-selected.show { display: flex; }
+
+  .file-name {
+    flex: 1;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .file-remove {
+    cursor: pointer;
+    color: var(--text-dim);
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: color 0.2s;
+    background: none;
+    border: none;
+    padding: 0;
+    line-height: 1;
+  }
+
+  .file-remove:hover { color: var(--error); }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: none;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 16px;
+  }
+
+  .stats-bar.show { display: grid; }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--dark);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  /* LANGUE ARROW */
+  .lang-pair {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .lang-arrow {
+    font-size: 18px;
+    color: var(--light);
+    flex-shrink: 0;
+    margin-top: 22px;
+  }
+
+  /* SUBMIT */
+  .btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--dark), #045a73);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.25s;
+    margin-top: 8px;
+  }
+
+  .btn-submit:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--light), var(--dark));
+    box-shadow: 0 4px 16px rgba(3,110,140,0.25);
+    transform: translateY(-1px);
+  }
+
+  .btn-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* LOADING */
+  .loading {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 40px;
+    text-align: center;
+  }
+
+  .loading.show { display: flex; }
+
+  .loader {
+    width: 48px;
+    height: 48px;
+    border: 3px solid var(--border);
+    border-top-color: var(--dark);
+    border-right-color: var(--light);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading-text {
+    font-size: 14px;
+    color: var(--text-mid);
+    font-weight: 400;
+  }
+
+  .loading-step {
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  /* RESULTS */
+  #results { display: none; }
+  #results.show { display: block; }
+
+  .result-section {
+    margin-bottom: 20px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .section-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--dark);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* BRIEF */
+  .brief-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .brief-item {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    border-left: 3px solid var(--light);
+  }
+
+  .brief-item-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+
+  .brief-item-value {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .brief-full {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+    border-left: 3px solid var(--dark);
+  }
+
+  /* DIFFICULTY */
+  .difficulty-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .diff-easy { background: #d5f0dd; color: #1e7e34; }
+  .diff-medium { background: #fff3cd; color: #856404; }
+  .diff-hard { background: #fde2d8; color: #a94442; }
+  .diff-very-hard { background: #f8d7da; color: #721c24; }
+
+  /* STATS RESULT */
+  .stats-result-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .stat-box {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+
+  .stat-box-value {
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--dark);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-box-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .workload-bar {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-top: 8px;
+  }
+
+  .workload-label {
+    font-size: 12px;
+    color: var(--text-mid);
+    margin-bottom: 8px;
+  }
+
+  .workload-track {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .workload-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--dark), var(--light));
+    transition: width 1s ease;
+  }
+
+  /* GLOSSAIRE TABLE */
+  .glossaire-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .glossaire-table thead tr {
+    background: var(--dark);
+    color: white;
+  }
+
+  .glossaire-table thead th {
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+  .glossaire-table tbody tr:nth-child(even) {
+    background: var(--surface);
+  }
+
+  .glossaire-table tbody tr:hover {
+    background: rgba(107,196,207,0.12);
+  }
+
+  .glossaire-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.4;
+  }
+
+  .glossaire-table td:first-child {
+    font-weight: 500;
+    color: var(--dark);
+  }
+
+  .glossaire-table td:last-child {
+    color: var(--text-mid);
+    font-size: 12px;
+    font-style: italic;
+  }
+
+  /* PASSAGES */
+  .passage-item {
+    background: var(--surface);
+    border-left: 4px solid var(--light);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+
+  .passage-extract {
+    font-size: 13px;
+    color: var(--text);
+    font-style: italic;
+    margin-bottom: 8px;
+    padding: 8px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 4px;
+    line-height: 1.5;
+  }
+
+  .passage-note {
+    font-size: 12px;
+    color: var(--text-mid);
+    display: flex;
+    gap: 6px;
+  }
+
+  .passage-note::before {
+    content: "⚠";
+    color: #e67e22;
+    flex-shrink: 0;
+  }
+
+  /* TERMES SURVEILLER */
+  .terme-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    margin: 4px;
+  }
+
+  .terme-pill .term-src {
+    font-weight: 500;
+    color: var(--dark);
+  }
+
+  .terme-pill .term-arrow {
+    color: var(--light);
+    font-size: 10px;
+  }
+
+  .terme-pill .term-note {
+    color: var(--text-mid);
+  }
+
+  /* EXPORT */
+  .export-bar {
+    display: flex;
+    gap: 12px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+  }
+
+  .btn-export {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid var(--dark);
+    color: var(--dark);
+    background: white;
+    letter-spacing: 0.04em;
+  }
+
+  .btn-export:hover {
+    background: var(--dark);
+    color: white;
+  }
+
+  .btn-export.primary {
+    background: var(--dark);
+    color: white;
+  }
+
+  .btn-export.primary:hover {
+    background: var(--light);
+    border-color: var(--light);
+  }
+
+  /* ERROR */
+  .error-msg {
+    display: none;
+    background: #fdf0ee;
+    border: 1px solid #f1c0b8;
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    color: var(--error);
+    font-size: 13px;
+    margin-top: 12px;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .error-msg.show { display: flex; }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    background: #fffbf0;
+    border: 1px solid #e8d8a0;
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: 12px;
+    color: #7a6830;
+    line-height: 1.6;
+    margin-top: 20px;
+  }
+
+  .disclaimer strong { color: #5a4a18; }
+
+  /* WARNING LONG DOC */
+  .doc-warning {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    background: #fff8e8;
+    border: 1px solid #f0d080;
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #856404;
+    margin-top: 10px;
+  }
+  .doc-warning.show { display: flex; }
+
+  /* HISTORIQUE */
+  .history-section {
+    margin-bottom: 20px;
+  }
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .history-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 13px;
+  }
+  .history-item:hover {
+    border-color: var(--light);
+    background: rgba(107,196,207,0.08);
+  }
+  .history-item-info { flex: 1; }
+  .history-item-title { font-weight: 500; color: var(--dark); margin-bottom: 2px; }
+  .history-item-meta { font-size: 11px; color: var(--text-dim); }
+  .history-item-del {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: color 0.2s;
+  }
+  .history-item-del:hover { color: var(--error); }
+  .history-empty { font-size: 13px; color: var(--text-dim); font-style: italic; padding: 8px 0; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .form-row { grid-template-columns: 1fr; }
+    .brief-grid { grid-template-columns: 1fr; }
+    .stats-result-grid { grid-template-columns: 1fr 1fr; }
+    .card { padding: 20px; }
+    header { padding: 0 20px; }
+    main { padding: 24px 16px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-area">
+    <!-- Logo SVG inline approximation charte NomadLingo -->
+    <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="38" height="80" rx="2" fill="#036e8c"/>
+      <circle cx="48" cy="50" r="30" fill="#036e8c"/>
+      <rect x="52" y="10" width="38" height="80" rx="2" fill="#6bc4cf"/>
+      <circle cx="52" cy="50" r="30" fill="#6bc4cf"/>
+      <rect x="10" y="10" width="38" height="38" rx="2" fill="#036e8c"/>
+      <rect x="52" y="10" width="38" height="38" rx="2" fill="#6bc4cf"/>
+      <rect x="10" y="52" width="38" height="38" rx="2" fill="#036e8c"/>
+      <rect x="52" y="52" width="38" height="38" rx="2" fill="#6bc4cf"/>
+      <circle cx="29" cy="50" r="22" fill="#036e8c"/>
+      <circle cx="71" cy="50" r="22" fill="#6bc4cf"/>
+      <circle cx="9" cy="50" r="8" fill="#0f0f0e"/>
+      <circle cx="91" cy="50" r="8" fill="#0f0f0e"/>
+      <line x1="9" y1="50" x2="91" y2="50" stroke="#6bc4cf" stroke-width="1.5"/>
+    </svg>
+    <div class="logo-text">
+      <div class="logo-brand">NOMAD<span>Lingo</span></div>
+      <div class="logo-tagline">connecting cultures</div>
+    </div>
+  </div>
+  <div class="product-badge">WordPrep</div>
+</header>
+
+<main>
+  <h1 class="page-title">Préparation de traduction</h1>
+  <p class="page-subtitle">Analysez votre document source et générez un brief complet avec glossaire bilingue.</p>
+
+  <!-- HISTORIQUE -->
+  <div class="card history-section" id="history-section" style="display:none;">
+    <div class="card-title"><span class="dot"></span>Analyses récentes <span style="font-weight:300;font-size:11px;color:var(--text-dim);margin-left:6px;">(5 dernières)</span></div>
+    <div class="history-list" id="history-list"></div>
+  </div>
+
+  <!-- FORM CARD -->
+  <div class="card" id="form-card">
+    <div class="card-title"><span class="dot"></span>Paramètres de la mission</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nom du traducteur (optionnel)</label>
+        <input type="text" id="translator-name" placeholder="Prénom NOM">
+      </div>
+      <div class="form-group">
+        <label>Client / Projet (optionnel)</label>
+        <input type="text" id="job-ref" placeholder="ex. Atelier SUPREME, Rapport FAO...">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group lang-pair" style="grid-column: span 2;">
+        <div class="form-group" style="flex:1">
+          <label>Langue source</label>
+          <select id="lang-source">
+            <option value="">— Sélectionner —</option>
+            <option value="fr-FR">Français</option>
+            <option value="en-GB">Anglais</option>
+            <option value="ar-SA">Arabe</option>
+            <option value="es-ES">Espagnol</option>
+            <option value="pt-PT">Portugais</option>
+            <option value="de-DE">Allemand</option>
+            <option value="it-IT">Italien</option>
+            <option value="ru-RU">Russe</option>
+            <option value="tr-TR">Turc</option>
+            <option value="ko-KR">Coréen</option>
+            <option value="wo-SN">Wolof</option>
+          </select>
+        </div>
+        <div class="lang-arrow">→</div>
+        <div class="form-group" style="flex:1">
+          <label>Langue cible</label>
+          <select id="lang-target">
+            <option value="">— Sélectionner —</option>
+            <option value="fr-FR">Français</option>
+            <option value="en-GB">Anglais</option>
+            <option value="ar-SA">Arabe</option>
+            <option value="es-ES">Espagnol</option>
+            <option value="pt-PT">Portugais</option>
+            <option value="de-DE">Allemand</option>
+            <option value="it-IT">Italien</option>
+            <option value="ru-RU">Russe</option>
+            <option value="tr-TR">Turc</option>
+            <option value="ko-KR">Coréen</option>
+            <option value="wo-SN">Wolof</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPLOAD -->
+    <div class="card-title" style="margin-top: 8px;"><span class="dot"></span>Document source</div>
+
+    <div class="upload-zone" id="upload-zone">
+      <input type="file" id="file-input" accept=".pdf,.docx,.doc,.txt">
+      <span class="upload-icon">📄</span>
+      <div class="upload-label">Déposez votre fichier ici</div>
+      <div class="upload-hint">ou <strong>cliquez pour parcourir</strong> — PDF, Word (.docx), TXT</div>
+    </div>
+
+    <div class="file-selected" id="file-selected">
+      <span>📎</span>
+      <span class="file-name" id="file-name-display"></span>
+      <button class="file-remove" id="file-remove" title="Supprimer">✕</button>
+    </div>
+
+    <div class="doc-warning" id="doc-warning">
+      <span>⏱</span>
+      <span id="doc-warning-text">Document dense — l'analyse peut prendre 30 à 45 secondes.</span>
+    </div>
+
+    <div class="stats-bar" id="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-words">—</div>
+        <div class="stat-label">Mots</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-chars">—</div>
+        <div class="stat-label">Caractères</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-pages">—</div>
+        <div class="stat-label">Pages est.</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-type">—</div>
+        <div class="stat-label">Type détecté</div>
+      </div>
+    </div>
+
+    <!-- INSTRUCTIONS -->
+    <div style="margin-top: 20px;">
+      <div class="card-title"><span class="dot"></span>Instructions spéciales <span style="font-weight:300;font-size:11px;color:var(--text-dim);margin-left:6px;">(optionnel)</span></div>
+      <div class="form-group">
+        <textarea id="instructions" placeholder="Ex : terminologie maison, ton formel souhaité, domaine spécifique, glossaire déjà validé à respecter..."></textarea>
+      </div>
+    </div>
+
+    <!-- DOC DE REFERENCE -->
+    <div style="margin-top: 20px;">
+      <div class="card-title"><span class="dot"></span>Document de référence <span style="font-weight:300;font-size:11px;color:var(--text-dim);margin-left:6px;">(optionnel — glossaire existant, mémoire de traduction, doc de style)</span></div>
+      <div class="upload-zone" id="upload-zone-ref" style="padding:20px 24px;">
+        <input type="file" id="ref-input" accept=".pdf,.docx,.doc,.txt">
+        <span class="upload-icon" style="font-size:22px;">📎</span>
+        <div class="upload-label" style="font-size:13px;">Déposez un glossaire, document de référence ou guide de style</div>
+        <div class="upload-hint">PDF, Word, TXT</div>
+      </div>
+      <div class="file-selected" id="ref-selected">
+        <span>📎</span>
+        <span class="file-name" id="ref-name-display"></span>
+        <button class="file-remove" id="ref-remove" title="Supprimer">✕</button>
+      </div>
+    </div>
+
+    <div class="error-msg" id="error-msg">
+      <span>⚠️</span>
+      <span id="error-text"></span>
+    </div>
+
+    <button class="btn-submit" id="btn-submit" onclick="analyserDocument()">
+      ✦ Analyser et générer le brief
+    </button>
+  </div>
+
+  <!-- LOADING -->
+  <div class="card loading" id="loading">
+    <div class="loader"></div>
+    <div class="loading-text">Analyse en cours…</div>
+    <div class="loading-step" id="loading-step">Lecture du document</div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results">
+
+    <!-- SECTION 1 : BRIEF -->
+    <div class="card result-section">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <div class="section-title">Brief du document</div>
+        <div id="difficulty-badge" style="margin-left:auto;"></div>
+      </div>
+      <div class="brief-grid" id="brief-grid"></div>
+      <div class="brief-full" id="brief-full"></div>
+    </div>
+
+    <!-- SECTION 2 : STATS -->
+    <div class="card result-section">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <div class="section-title">Statistiques & Charge de travail</div>
+      </div>
+      <div class="stats-result-grid" id="stats-result-grid"></div>
+      <div class="workload-bar">
+        <div class="workload-label" id="workload-label"></div>
+        <div class="workload-track">
+          <div class="workload-fill" id="workload-fill" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3 : GLOSSAIRE -->
+    <div class="card result-section">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <div class="section-title">Glossaire bilingue <span style="font-weight:300;font-size:12px;color:var(--text-dim);"> (~30 termes clés)</span></div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="glossaire-table" id="glossaire-table">
+          <thead>
+            <tr>
+              <th id="col-source-header">Terme source</th>
+              <th id="col-target-header">Traduction</th>
+              <th>Note / Contexte</th>
+            </tr>
+          </thead>
+          <tbody id="glossaire-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SECTION 4 : TERMINOLOGIE À SURVEILLER -->
+    <div class="card result-section">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <div class="section-title">Terminologie à surveiller</div>
+      </div>
+      <div id="termes-surveiller"></div>
+    </div>
+
+    <!-- SECTION 5 : PASSAGES COMPLEXES -->
+    <div class="card result-section">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <div class="section-title">Passages complexes</div>
+      </div>
+      <div id="passages-list"></div>
+    </div>
+
+    <!-- EXPORT -->
+    <div class="export-bar">
+      <button class="btn-export primary" onclick="exporterWord()">
+        📄 Télécharger le brief Word
+      </button>
+      <button class="btn-export" onclick="copierTexte()">
+        📋 Copier le texte
+      </button>
+      <button class="btn-export" onclick="nouvelleAnalyse()" style="margin-left:auto;">
+        ↺ Nouvelle analyse
+      </button>
+    </div>
+
+    <div class="disclaimer">
+      <strong>⚠ Avis de non-responsabilité NomadLingo.</strong>
+      Les résultats générés par WordPrep sont produits par intelligence artificielle à titre d'aide à la préparation uniquement. NomadLingo Sénégal ne garantit pas l'exactitude, l'exhaustivité ou l'adéquation du glossaire, du brief ou des recommandations générés. La responsabilité de la qualité finale de la traduction incombe exclusivement au traducteur certifié. Les contenus générés ne constituent pas une validation officielle.
+    </div>
+  </div>
+</main>
+
+<script>
+// ─────────────────────────────────────────
+// CONFIG
+// ─────────────────────────────────────────
+const PROXY_URL = 'https://prepbrief-proxy.onrender.com/brief';
+
+const LANG_NAMES = {
+  'fr-FR': 'Français', 'en-GB': 'Anglais', 'ar-SA': 'Arabe',
+  'es-ES': 'Espagnol', 'pt-PT': 'Portugais', 'de-DE': 'Allemand',
+  'it-IT': 'Italien', 'ru-RU': 'Russe', 'tr-TR': 'Turc',
+  'ko-KR': 'Coréen', 'wo-SN': 'Wolof'
+};
+
+// ─────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────
+let fileContent = '';
+let fileName = '';
+let refContent = '';
+let refFileName = '';
+let lastResult = null;
+
+// ─────────────────────────────────────────
+// FILE HANDLING
+// ─────────────────────────────────────────
+const fileInput = document.getElementById('file-input');
+const uploadZone = document.getElementById('upload-zone');
+
+uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+uploadZone.addEventListener('drop', e => { e.preventDefault(); uploadZone.classList.remove('drag-over'); handleFile(e.dataTransfer.files[0]); });
+fileInput.addEventListener('change', e => handleFile(e.target.files[0]));
+document.getElementById('file-remove').addEventListener('click', clearFile);
+
+async function handleFile(file) {
+  if (!file) return;
+  fileName = file.name;
+  const ext = file.name.split('.').pop().toLowerCase();
+
+  document.getElementById('file-selected').classList.add('show');
+  document.getElementById('file-name-display').textContent = file.name;
+
+  if (ext === 'txt') {
+    fileContent = await file.text();
+  } else if (ext === 'pdf' || ext === 'docx' || ext === 'doc') {
+    // Read as base64 for sending to proxy
+    fileContent = await toBase64(file);
+  } else {
+    showError("Format non supporté. Utilisez PDF, Word (.docx) ou TXT.");
+    return;
+  }
+
+  // Quick stats from text if available
+  if (ext === 'txt') showQuickStats(fileContent);
+  document.getElementById('stats-bar').classList.add('show');
+  if (ext !== 'txt') {
+    document.getElementById('stat-words').textContent = '~';
+    document.getElementById('stat-chars').textContent = '~';
+    document.getElementById('stat-pages').textContent = '~';
+    document.getElementById('stat-type').textContent = ext.toUpperCase();
+    // Show generic timing warning for binary files
+    const warn = document.getElementById('doc-warning');
+    const txt = document.getElementById('doc-warning-text');
+    txt.textContent = 'Pour les fichiers PDF et Word, l'analyse peut prendre 30 à 60 secondes selon la taille.';
+    warn.classList.add('show');
+  }
+}
+
+function toBase64(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+
+function showQuickStats(text) {
+  const words = text.trim().split(/\s+/).filter(w => w).length;
+  const chars = text.length;
+  const pages = Math.ceil(words / 280);
+  document.getElementById('stat-words').textContent = words.toLocaleString('fr');
+  document.getElementById('stat-chars').textContent = chars.toLocaleString('fr');
+  document.getElementById('stat-pages').textContent = pages;
+  document.getElementById('stat-type').textContent = 'TXT';
+  checkDocWarning(words);
+}
+
+function checkDocWarning(words) {
+  const warn = document.getElementById('doc-warning');
+  const txt = document.getElementById('doc-warning-text');
+  if (words > 3000) {
+    txt.textContent = words > 6000
+      ? `Document très dense (${words.toLocaleString('fr')} mots) — l'analyse peut prendre 45-60 secondes.`
+      : `Document dense (${words.toLocaleString('fr')} mots) — l'analyse peut prendre 30-45 secondes.`;
+    warn.classList.add('show');
+  } else {
+    warn.classList.remove('show');
+  }
+}
+
+function clearFile() {
+  fileContent = '';
+  fileName = '';
+  fileInput.value = '';
+  document.getElementById('file-selected').classList.remove('show');
+  document.getElementById('stats-bar').classList.remove('show');
+  document.getElementById('doc-warning').classList.remove('show');
+}
+
+// REF FILE
+const refInput = document.getElementById('ref-input');
+const uploadZoneRef = document.getElementById('upload-zone-ref');
+uploadZoneRef.addEventListener('dragover', e => { e.preventDefault(); uploadZoneRef.classList.add('drag-over'); });
+uploadZoneRef.addEventListener('dragleave', () => uploadZoneRef.classList.remove('drag-over'));
+uploadZoneRef.addEventListener('drop', e => { e.preventDefault(); uploadZoneRef.classList.remove('drag-over'); handleRefFile(e.dataTransfer.files[0]); });
+refInput.addEventListener('change', e => handleRefFile(e.target.files[0]));
+document.getElementById('ref-remove').addEventListener('click', clearRefFile);
+
+async function handleRefFile(file) {
+  if (!file) return;
+  refFileName = file.name;
+  const ext = file.name.split('.').pop().toLowerCase();
+  if (ext === 'txt') {
+    refContent = await file.text();
+  } else {
+    refContent = await toBase64(file);
+  }
+  document.getElementById('ref-selected').classList.add('show');
+  document.getElementById('ref-name-display').textContent = file.name;
+}
+
+function clearRefFile() {
+  refContent = '';
+  refFileName = '';
+  refInput.value = '';
+  document.getElementById('ref-selected').classList.remove('show');
+}
+
+// ─────────────────────────────────────────
+// ANALYSE
+// ─────────────────────────────────────────
+async function analyserDocument() {
+  hideError();
+
+  const langSource = document.getElementById('lang-source').value;
+  const langTarget = document.getElementById('lang-target').value;
+  const translatorName = document.getElementById('translator-name').value.trim();
+  const jobRef = document.getElementById('job-ref').value.trim();
+  const instructions = document.getElementById('instructions').value.trim();
+
+  if (!fileContent) return showError("Veuillez d'abord déposer un fichier.");
+  if (!langSource) return showError("Sélectionnez la langue source.");
+  if (!langTarget) return showError("Sélectionnez la langue cible.");
+  if (langSource === langTarget) return showError("Les langues source et cible doivent être différentes.");
+
+  const langSourceName = LANG_NAMES[langSource];
+  const langTargetName = LANG_NAMES[langTarget];
+
+  // Update glossaire headers
+  document.getElementById('col-source-header').textContent = `Terme (${langSourceName})`;
+  document.getElementById('col-target-header').textContent = `Traduction (${langTargetName})`;
+
+  setLoading(true);
+
+  const prompt = buildPrompt(langSourceName, langTargetName, instructions, fileContent, refContent);
+
+  try {
+    const res = await fetch(PROXY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system: "Tu es un expert en traductologie. Réponds uniquement en JSON valide, sans texte avant ou après, sans balises markdown.",
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+
+    if (!res.ok) throw new Error(`Erreur serveur: ${res.status}`);
+    const data = await res.json();
+    const raw = data.content?.[0]?.text || data.response || '';
+    const parsed = parseResponse(raw);
+    lastResult = { parsed, langSourceName, langTargetName, translatorName, jobRef, fileName };
+    saveToHistory(lastResult);
+    renderResults(parsed, langSourceName, langTargetName);
+  } catch(e) {
+    setLoading(false);
+    showError("Erreur lors de la connexion au service. Vérifiez votre connexion et réessayez. (" + e.message + ")");
+  }
+}
+
+function buildPrompt(src, tgt, instructions, content, refDoc) {
+  const isBase64 = content.startsWith('data:');
+  const contentSection = isBase64
+    ? `[FICHIER JOINT EN BASE64 — analysez son contenu textuel]\n${content.substring(0, 8000)}`
+    : `[CONTENU DU DOCUMENT]\n${content.substring(0, 12000)}`;
+
+  let refSection = '';
+  if (refDoc) {
+    const isRefBase64 = refDoc.startsWith('data:');
+    refSection = isRefBase64
+      ? `\n\n[DOCUMENT DE RÉFÉRENCE — glossaire ou guide de style fourni par le traducteur]\n${refDoc.substring(0, 4000)}`
+      : `\n\n[DOCUMENT DE RÉFÉRENCE — à utiliser pour aligner la terminologie et le style]\n${refDoc.substring(0, 6000)}`;
+  }
+
+  return `Tu es un expert en traductologie et préparation de traductions professionnelles. Analyse ce document source et génère un brief complet pour le traducteur.
+
+Direction de traduction : ${src} → ${tgt}
+${instructions ? `Instructions spéciales : ${instructions}` : ''}
+
+${contentSection}${refSection}
+
+Réponds UNIQUEMENT avec un JSON valide dans cette structure exacte (aucun texte avant ou après) :
+{
+  "stats": {
+    "mots": <nombre entier>,
+    "caracteres": <nombre entier>,
+    "pages_estimees": <nombre entier>,
+    "type_document": "<ACTE OFFICIEL | CONTRAT | RAPPORT | ARTICLE | CORRESPONDANCE | TECHNIQUE | JURIDIQUE | MEDICAL | AUTRE>",
+    "langue_detectee": "<langue détectée dans le document>",
+    "difficulte": "<Facile | Modéré | Exigeant | Très exigeant>",
+    "difficulte_justification": "<1 phrase>",
+    "duree_estimee_heures": <nombre>,
+    "charge_pourcent": <0-100>
+  },
+  "brief": {
+    "sujet": "<sujet principal en 1 phrase>",
+    "contexte": "<contexte/origine du document en 2-3 phrases>",
+    "registre": "<Formel / Semi-formel / Technique / Juridique / Médical / Courant>",
+    "domaine": "<domaine principal>",
+    "resume": "<résumé complet pour le traducteur en 4-6 phrases, incluant enjeux traductologiques, public cible, ton>",
+    "enjeux_specifiques": "<enjeux liés à la paire de langues ${src}→${tgt}>"
+  },
+  "glossaire": [
+    {"source": "<terme en ${src}>", "cible": "<équivalent en ${tgt}>", "note": "<contexte ou remarque courte>"},
+    ... (environ 30 entrées, du plus au moins fréquent/important)
+  ],
+  "termes_surveiller": [
+    {"terme": "<terme ou expression>", "probleme": "<faux-ami | intraduisible | polysémique | culturel | acronyme>", "conseil": "<conseil court>"},
+    ... (8-12 entrées)
+  ],
+  "passages_complexes": [
+    {"extrait": "<extrait textuel court>", "difficulte": "<explication de la difficulté traductologique>"},
+    ... (4-6 passages)
+  ]
+}`;
+}
+
+function parseResponse(raw) {
+  try {
+    const clean = raw.replace(/```json|```/g, '').trim();
+    return JSON.parse(clean);
+  } catch(e) {
+    const match = raw.match(/\{[\s\S]*\}/);
+    if (match) {
+      try { return JSON.parse(match[0]); } catch(e2) {}
+    }
+    throw new Error("Impossible de parser la réponse de l'IA.");
+  }
+}
+
+// ─────────────────────────────────────────
+// RENDER
+// ─────────────────────────────────────────
+function renderResults(data, src, tgt) {
+  setLoading(false);
+
+  // Stats rapides
+  const s = data.stats;
+  document.getElementById('stat-words').textContent = (s.mots || '—').toLocaleString('fr');
+  document.getElementById('stat-chars').textContent = (s.caracteres || '—').toLocaleString('fr');
+  document.getElementById('stat-pages').textContent = s.pages_estimees || '—';
+  document.getElementById('stat-type').textContent = s.type_document || '—';
+  document.getElementById('stats-bar').classList.add('show');
+
+  // Difficulty badge
+  const diffMap = {
+    'Facile': 'diff-easy', 'Modéré': 'diff-medium',
+    'Exigeant': 'diff-hard', 'Très exigeant': 'diff-very-hard'
+  };
+  const diffClass = diffMap[s.difficulte] || 'diff-medium';
+  document.getElementById('difficulty-badge').innerHTML =
+    `<span class="difficulty-badge ${diffClass}">⬤ ${s.difficulte || '—'}</span>`;
+
+  // Brief grid
+  const b = data.brief;
+  const briefItems = [
+    { label: 'Sujet', value: b.sujet },
+    { label: 'Type de document', value: s.type_document },
+    { label: 'Registre', value: b.registre },
+    { label: 'Domaine', value: b.domaine },
+    { label: 'Langue détectée', value: s.langue_detectee },
+    { label: 'Enjeux ' + src + ' → ' + tgt, value: b.enjeux_specifiques }
+  ];
+  document.getElementById('brief-grid').innerHTML = briefItems.map(i =>
+    `<div class="brief-item">
+      <div class="brief-item-label">${i.label}</div>
+      <div class="brief-item-value">${i.value || '—'}</div>
+    </div>`
+  ).join('');
+
+  document.getElementById('brief-full').innerHTML =
+    `<strong>Résumé pour le traducteur :</strong><br><br>${b.resume || '—'}`;
+
+  // Stats result grid
+  document.getElementById('stats-result-grid').innerHTML = `
+    <div class="stat-box"><div class="stat-box-value">${(s.mots||0).toLocaleString('fr')}</div><div class="stat-box-label">Mots</div></div>
+    <div class="stat-box"><div class="stat-box-value">${(s.caracteres||0).toLocaleString('fr')}</div><div class="stat-box-label">Caractères</div></div>
+    <div class="stat-box"><div class="stat-box-value">${s.pages_estimees||'—'}</div><div class="stat-box-label">Pages est.</div></div>
+    <div class="stat-box"><div class="stat-box-value">${s.duree_estimee_heures||'—'}h</div><div class="stat-box-label">Durée est.</div></div>
+  `;
+
+  document.getElementById('workload-label').textContent =
+    `Charge estimée : ${s.difficulte} — ${s.difficulte_justification || ''}`;
+  setTimeout(() => {
+    document.getElementById('workload-fill').style.width = (s.charge_pourcent || 50) + '%';
+  }, 300);
+
+  // Glossaire
+  const rows = (data.glossaire || []).map(g =>
+    `<tr><td>${escHtml(g.source)}</td><td>${escHtml(g.cible)}</td><td>${escHtml(g.note)}</td></tr>`
+  ).join('');
+  document.getElementById('glossaire-body').innerHTML = rows || '<tr><td colspan="3">Aucun terme extrait.</td></tr>';
+
+  // Termes à surveiller
+  document.getElementById('termes-surveiller').innerHTML = (data.termes_surveiller || []).map(t =>
+    `<div class="terme-pill">
+      <span class="term-src">${escHtml(t.terme)}</span>
+      <span class="term-arrow">•</span>
+      <span class="term-note">${escHtml(t.probleme)} — ${escHtml(t.conseil)}</span>
+    </div>`
+  ).join('') || '<p style="color:var(--text-dim);font-size:13px;">Aucun terme particulier identifié.</p>';
+
+  // Passages complexes
+  document.getElementById('passages-list').innerHTML = (data.passages_complexes || []).map(p =>
+    `<div class="passage-item">
+      <div class="passage-extract">"${escHtml(p.extrait)}"</div>
+      <div class="passage-note">${escHtml(p.difficulte)}</div>
+    </div>`
+  ).join('') || '<p style="color:var(--text-dim);font-size:13px;">Aucun passage complexe identifié.</p>';
+
+  document.getElementById('results').classList.add('show');
+  document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ─────────────────────────────────────────
+// EXPORT WORD
+// ─────────────────────────────────────────
+async function exporterWord() {
+  if (!lastResult) return;
+  const btn = document.querySelector('.btn-export.primary');
+  btn.textContent = '⏳ Génération…';
+  btn.disabled = true;
+
+  try {
+    const { parsed: d, langSourceName, langTargetName, translatorName, jobRef, fileName } = lastResult;
+    const dateStr = new Date().toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' });
+
+    // Build Word via docx.js loaded from CDN
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.min.js';
+    script.onload = () => generateAndDownload(d, langSourceName, langTargetName, translatorName, jobRef, fileName, dateStr, btn);
+    script.onerror = () => { btn.textContent = '📄 Télécharger le brief Word'; btn.disabled = false; showError("Impossible de charger la bibliothèque Word."); };
+    document.head.appendChild(script);
+  } catch(e) {
+    btn.textContent = '📄 Télécharger le brief Word';
+    btn.disabled = false;
+    showError("Erreur export Word : " + e.message);
+  }
+}
+
+function generateAndDownload(d, src, tgt, translatorName, jobRef, fileName, dateStr, btn) {
+  const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
+          AlignmentType, BorderStyle, WidthType, ShadingType, VerticalAlign,
+          PageNumber, Footer, Header, ImageRun, HeadingLevel } = docx;
+
+  const DARK = '036e8c';
+  const LIGHT = '6bc4cf';
+  const LIGHT_BG = 'eaf4f6';
+  const WHITE = 'ffffff';
+  const BORDER_CLR = 'd0e5ea';
+
+  const cellBorder = (color = BORDER_CLR) => ({
+    top: { style: BorderStyle.SINGLE, size: 1, color },
+    bottom: { style: BorderStyle.SINGLE, size: 1, color },
+    left: { style: BorderStyle.SINGLE, size: 1, color },
+    right: { style: BorderStyle.SINGLE, size: 1, color },
+  });
+
+  const noBorder = {
+    top: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+    bottom: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+    left: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+    right: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+  };
+
+  const sectionTitle = (text, num) => new Paragraph({
+    spacing: { before: 360, after: 180 },
+    border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: LIGHT, space: 1 } },
+    children: [
+      new TextRun({ text: `${num}. `, color: LIGHT, bold: true, size: 28, font: 'Calibri' }),
+      new TextRun({ text: text.toUpperCase(), color: DARK, bold: true, size: 28, font: 'Calibri' }),
+    ]
+  });
+
+  const labelValue = (label, value) => new Paragraph({
+    spacing: { before: 120, after: 60 },
+    children: [
+      new TextRun({ text: label + ' : ', color: DARK, bold: true, size: 22, font: 'Calibri' }),
+      new TextRun({ text: value || '—', color: '1a2e35', size: 22, font: 'Calibri' }),
+    ]
+  });
+
+  const para = (text, opts = {}) => new Paragraph({
+    spacing: { before: 80, after: 80 },
+    children: [new TextRun({ text: text || '', size: 22, font: 'Calibri', ...opts })]
+  });
+
+  const spacer = () => new Paragraph({ spacing: { before: 80, after: 80 }, children: [new TextRun('')] });
+
+  // ── GLOSSAIRE TABLE ──
+  const headerRow = new TableRow({
+    tableHeader: true,
+    children: [
+      new TableCell({
+        width: { size: 2800, type: WidthType.DXA },
+        borders: cellBorder(DARK),
+        shading: { fill: DARK, type: ShadingType.CLEAR },
+        margins: { top: 80, bottom: 80, left: 120, right: 120 },
+        children: [new Paragraph({ children: [new TextRun({ text: `Terme (${src})`, bold: true, color: WHITE, size: 20, font: 'Calibri' })] })]
+      }),
+      new TableCell({
+        width: { size: 2800, type: WidthType.DXA },
+        borders: cellBorder(DARK),
+        shading: { fill: DARK, type: ShadingType.CLEAR },
+        margins: { top: 80, bottom: 80, left: 120, right: 120 },
+        children: [new Paragraph({ children: [new TextRun({ text: `Traduction (${tgt})`, bold: true, color: WHITE, size: 20, font: 'Calibri' })] })]
+      }),
+      new TableCell({
+        width: { size: 3560, type: WidthType.DXA },
+        borders: cellBorder(DARK),
+        shading: { fill: DARK, type: ShadingType.CLEAR },
+        margins: { top: 80, bottom: 80, left: 120, right: 120 },
+        children: [new Paragraph({ children: [new TextRun({ text: 'Note / Contexte', bold: true, color: WHITE, size: 20, font: 'Calibri' })] })]
+      }),
+    ]
+  });
+
+  const glossRows = (d.glossaire || []).map((g, i) => new TableRow({
+    children: [
+      new TableCell({
+        width: { size: 2800, type: WidthType.DXA },
+        borders: cellBorder(),
+        shading: { fill: i % 2 === 0 ? WHITE : LIGHT_BG, type: ShadingType.CLEAR },
+        margins: { top: 60, bottom: 60, left: 120, right: 120 },
+        children: [new Paragraph({ children: [new TextRun({ text: g.source || '', bold: true, color: DARK, size: 20, font: 'Calibri' })] })]
+      }),
+      new TableCell({
+        width: { size: 2800, type: WidthType.DXA },
+        borders: cellBorder(),
+        shading: { fill: i % 2 === 0 ? WHITE : LIGHT_BG, type: ShadingType.CLEAR },
+        margins: { top: 60, bottom: 60, left: 120, right: 120 },
+        children: [new Paragraph({ children: [new TextRun({ text: g.cible || '', size: 20, font: 'Calibri' })] })]
+      }),
+      new TableCell({
+        width: { size: 3560, type: WidthType.DXA },
+        borders: cellBorder(),
+        shading: { fill: i % 2 === 0 ? WHITE : LIGHT_BG, type: ShadingType.CLEAR },
+        margins: { top: 60, bottom: 60, left: 120, right: 120 },
+        children: [new Paragraph({ children: [new TextRun({ text: g.note || '', italic: true, color: '4a6572', size: 18, font: 'Calibri' })] })]
+      }),
+    ]
+  }));
+
+  const glossTable = new Table({
+    width: { size: 9160, type: WidthType.DXA },
+    columnWidths: [2800, 2800, 3560],
+    rows: [headerRow, ...glossRows]
+  });
+
+  // ── TERMES TABLE ──
+  const termesRows = (d.termes_surveiller || []).map((t, i) => new TableRow({
+    children: [
+      new TableCell({
+        width: { size: 2200, type: WidthType.DXA },
+        borders: cellBorder(),
+        shading: { fill: i % 2 === 0 ? WHITE : LIGHT_BG, type: ShadingType.CLEAR },
+        margins: { top: 60, bottom: 60, left: 120, right: 120 },
+        children: [new Paragraph({ children: [new TextRun({ text: t.terme || '', bold: true, color: DARK, size: 20, font: 'Calibri' })] })]
+      }),
+      new TableCell({
+        width: { size: 1600, type: WidthType.DXA },
+        borders: cellBorder(),
+        shading: { fill: i % 2 === 0 ? WHITE : LIGHT_BG, type: ShadingType.CLEAR },
+        margins: { top: 60, bottom: 60, left: 120, right: 120 },
+        children: [new Paragraph({ children: [new TextRun({ text: t.probleme || '', italic: true, color: '856404', size: 18, font: 'Calibri' })] })]
+      }),
+      new TableCell({
+        width: { size: 5360, type: WidthType.DXA },
+        borders: cellBorder(),
+        shading: { fill: i % 2 === 0 ? WHITE : LIGHT_BG, type: ShadingType.CLEAR },
+        margins: { top: 60, bottom: 60, left: 120, right: 120 },
+        children: [new Paragraph({ children: [new TextRun({ text: t.conseil || '', size: 20, font: 'Calibri' })] })]
+      }),
+    ]
+  }));
+
+  const termesHeaderRow = new TableRow({
+    tableHeader: true,
+    children: [
+      ['Terme', 2200], ['Type de difficulté', 1600], ['Conseil', 5360]
+    ].map(([text, size]) => new TableCell({
+      width: { size, type: WidthType.DXA },
+      borders: cellBorder(DARK),
+      shading: { fill: DARK, type: ShadingType.CLEAR },
+      margins: { top: 80, bottom: 80, left: 120, right: 120 },
+      children: [new Paragraph({ children: [new TextRun({ text, bold: true, color: WHITE, size: 20, font: 'Calibri' })] })]
+    }))
+  });
+
+  const termesTable = new Table({
+    width: { size: 9160, type: WidthType.DXA },
+    columnWidths: [2200, 1600, 5360],
+    rows: [termesHeaderRow, ...termesRows]
+  });
+
+  // ── ASSEMBLE DOCUMENT ──
+  const s = d.stats || {};
+  const b = d.brief || {};
+
+  const children = [
+    // COVER
+    new Paragraph({
+      spacing: { before: 0, after: 0 },
+      border: { bottom: { style: BorderStyle.SINGLE, size: 24, color: LIGHT, space: 6 } },
+      children: [
+        new TextRun({ text: 'NOMAD', bold: true, size: 64, font: 'Calibri', color: DARK }),
+        new TextRun({ text: 'Lingo', bold: true, size: 64, font: 'Calibri', color: LIGHT }),
+        new TextRun({ text: '  ·  WordPrep', size: 36, font: 'Calibri', color: '8fa8b0' }),
+      ]
+    }),
+    spacer(),
+    new Paragraph({
+      spacing: { before: 240, after: 120 },
+      children: [new TextRun({ text: 'BRIEF DE TRADUCTION', bold: true, size: 48, font: 'Calibri', color: DARK })]
+    }),
+    labelValue('Fichier source', fileName),
+    labelValue('Direction', `${src} → ${tgt}`),
+    translatorName ? labelValue('Traducteur', translatorName) : spacer(),
+    jobRef ? labelValue('Référence', jobRef) : spacer(),
+    labelValue('Date de génération', dateStr),
+    spacer(),
+
+    // SECTION 1 : BRIEF
+    sectionTitle('Brief du document', '1'),
+    labelValue('Sujet', b.sujet),
+    labelValue('Type de document', s.type_document),
+    labelValue('Registre', b.registre),
+    labelValue('Domaine', b.domaine),
+    labelValue('Langue détectée', s.langue_detectee),
+    labelValue(`Enjeux ${src} → ${tgt}`, b.enjeux_specifiques),
+    spacer(),
+    para('Résumé pour le traducteur :', { bold: true, color: DARK }),
+    para(b.resume || ''),
+    spacer(),
+
+    // SECTION 2 : STATS
+    sectionTitle('Statistiques & Charge de travail', '2'),
+    labelValue('Nombre de mots', (s.mots || 0).toLocaleString('fr')),
+    labelValue('Nombre de caractères', (s.caracteres || 0).toLocaleString('fr')),
+    labelValue('Pages estimées', String(s.pages_estimees || '—')),
+    labelValue('Durée estimée', `${s.duree_estimee_heures || '—'} heure(s)`),
+    labelValue('Niveau de difficulté', s.difficulte || '—'),
+    para(s.difficulte_justification || '', { italic: true, color: '4a6572' }),
+    spacer(),
+
+    // SECTION 3 : GLOSSAIRE
+    sectionTitle('Glossaire bilingue (~30 termes)', '3'),
+    glossTable,
+    spacer(),
+
+    // SECTION 4 : TERMES
+    sectionTitle('Terminologie à surveiller', '4'),
+    termesTable,
+    spacer(),
+
+    // SECTION 5 : PASSAGES
+    sectionTitle('Passages complexes', '5'),
+    ...(d.passages_complexes || []).flatMap(p => [
+      new Paragraph({
+        spacing: { before: 100, after: 60 },
+        indent: { left: 360 },
+        border: { left: { style: BorderStyle.SINGLE, size: 12, color: LIGHT, space: 4 } },
+        children: [new TextRun({ text: `"${p.extrait || ''}"`, italic: true, size: 22, font: 'Calibri', color: '1a2e35' })]
+      }),
+      new Paragraph({
+        spacing: { before: 40, after: 140 },
+        indent: { left: 360 },
+        children: [new TextRun({ text: `⚠ ${p.difficulte || ''}`, size: 20, font: 'Calibri', color: '4a6572' })]
+      }),
+    ]),
+    spacer(),
+
+    // DISCLAIMER
+    new Paragraph({
+      spacing: { before: 360, after: 120 },
+      border: {
+        top: { style: BorderStyle.SINGLE, size: 4, color: BORDER_CLR, space: 6 },
+        bottom: { style: BorderStyle.SINGLE, size: 4, color: BORDER_CLR, space: 6 },
+        left: { style: BorderStyle.SINGLE, size: 4, color: BORDER_CLR, space: 4 },
+        right: { style: BorderStyle.SINGLE, size: 4, color: BORDER_CLR, space: 4 },
+      },
+      children: [
+        new TextRun({ text: 'Avis de non-responsabilité. ', bold: true, size: 18, font: 'Calibri', color: '7a6830' }),
+        new TextRun({ text: 'Les résultats générés par WordPrep sont produits par intelligence artificielle à titre d\'aide à la préparation uniquement. NomadLingo Sénégal ne garantit pas l\'exactitude, l\'exhaustivité ou l\'adéquation du glossaire, du brief ou des recommandations générés. La responsabilité de la qualité finale de la traduction incombe exclusivement au traducteur certifié.', size: 18, font: 'Calibri', color: '7a6830' }),
+      ]
+    }),
+  ];
+
+  const doc = new Document({
+    sections: [{
+      properties: {
+        page: {
+          size: { width: 11906, height: 16838 },
+          margin: { top: 1134, right: 1134, bottom: 1134, left: 1134 }
+        }
+      },
+      footers: {
+        default: new Footer({
+          children: [new Paragraph({
+            alignment: AlignmentType.CENTER,
+            children: [
+              new TextRun({ text: 'NomadLingo · WordPrep · ', size: 18, font: 'Calibri', color: '8fa8b0' }),
+              new TextRun({ text: dateStr, size: 18, font: 'Calibri', color: '8fa8b0' }),
+              new TextRun({ text: '  —  Page ', size: 18, font: 'Calibri', color: '8fa8b0' }),
+              new TextRun({ children: [new PageNumber()], size: 18, font: 'Calibri', color: DARK }),
+            ]
+          })]
+        })
+      },
+      children
+    }]
+  });
+
+  Packer.toBlob(doc).then(blob => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `WordPrep_${jobRef || 'brief'}_${new Date().toISOString().slice(0,10)}.docx`;
+    a.click();
+    URL.revokeObjectURL(url);
+    btn.textContent = '📄 Télécharger le brief Word';
+    btn.disabled = false;
+  });
+}
+
+// ─────────────────────────────────────────
+// UTILS
+// ─────────────────────────────────────────
+function setLoading(state) {
+  document.getElementById('loading').classList.toggle('show', state);
+  document.getElementById('form-card').style.display = state ? 'none' : 'block';
+  if (!state) document.getElementById('results').classList.remove('show');
+  if (state) {
+    const steps = ['Lecture du document…', 'Analyse du contenu…', 'Génération du glossaire…', 'Identification des passages complexes…', 'Finalisation du brief…'];
+    let i = 0;
+    const interval = setInterval(() => {
+      if (!document.getElementById('loading').classList.contains('show')) { clearInterval(interval); return; }
+      document.getElementById('loading-step').textContent = steps[i % steps.length];
+      i++;
+    }, 2200);
+  }
+}
+
+function showError(msg) {
+  document.getElementById('error-text').textContent = msg;
+  document.getElementById('error-msg').classList.add('show');
+}
+
+function hideError() {
+  document.getElementById('error-msg').classList.remove('show');
+}
+
+function escHtml(str) {
+  if (!str) return '';
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function copierTexte() {
+  if (!lastResult) return;
+  const d = lastResult.parsed;
+  let txt = `BRIEF DE TRADUCTION — NomadLingo WordPrep\n`;
+  txt += `Direction : ${lastResult.langSourceName} → ${lastResult.langTargetName}\n\n`;
+  txt += `BRIEF\n${d.brief?.resume}\n\n`;
+  txt += `GLOSSAIRE\n`;
+  (d.glossaire || []).forEach(g => { txt += `${g.source} → ${g.cible} (${g.note})\n`; });
+  navigator.clipboard.writeText(txt).then(() => alert('Copié dans le presse-papiers !'));
+}
+
+function nouvelleAnalyse() {
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('form-card').style.display = 'block';
+  clearFile();
+  document.getElementById('instructions').value = '';
+  document.getElementById('translator-name').value = '';
+  document.getElementById('job-ref').value = '';
+  clearRefFile();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─────────────────────────────────────────
+// HISTORIQUE (localStorage)
+// ─────────────────────────────────────────
+const HISTORY_KEY = 'wordprep_history';
+const MAX_HISTORY = 5;
+
+function saveToHistory(result) {
+  const { parsed: d, langSourceName, langTargetName, translatorName, jobRef, fileName } = result;
+  const entry = {
+    id: Date.now(),
+    date: new Date().toLocaleDateString('fr-FR', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }),
+    fileName,
+    langSourceName,
+    langTargetName,
+    jobRef: jobRef || '',
+    translatorName: translatorName || '',
+    sujet: d.brief?.sujet || '—',
+    mots: d.stats?.mots || 0,
+    difficulte: d.stats?.difficulte || '—',
+    data: d
+  };
+
+  let history = getHistory();
+  history.unshift(entry);
+  if (history.length > MAX_HISTORY) history = history.slice(0, MAX_HISTORY);
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+  } catch(e) { /* storage full */ }
+  renderHistory();
+}
+
+function getHistory() {
+  try {
+    return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+  } catch(e) { return []; }
+}
+
+function renderHistory() {
+  const history = getHistory();
+  const section = document.getElementById('history-section');
+  const list = document.getElementById('history-list');
+
+  if (history.length === 0) {
+    section.style.display = 'none';
+    return;
+  }
+
+  section.style.display = 'block';
+  list.innerHTML = history.map(entry => `
+    <div class="history-item" onclick="loadFromHistory(${entry.id})">
+      <span style="font-size:20px;">📄</span>
+      <div class="history-item-info">
+        <div class="history-item-title">${escHtml(entry.fileName)} <span style="font-weight:300;color:var(--text-mid);">${entry.langSourceName} → ${entry.langTargetName}</span></div>
+        <div class="history-item-meta">${entry.date} · ${(entry.mots||0).toLocaleString('fr')} mots · ${entry.difficulte}${entry.jobRef ? ' · ' + escHtml(entry.jobRef) : ''}</div>
+      </div>
+      <button class="history-item-del" onclick="deleteFromHistory(event, ${entry.id})" title="Supprimer">✕</button>
+    </div>
+  `).join('');
+}
+
+function loadFromHistory(id) {
+  const history = getHistory();
+  const entry = history.find(e => e.id === id);
+  if (!entry) return;
+
+  lastResult = {
+    parsed: entry.data,
+    langSourceName: entry.langSourceName,
+    langTargetName: entry.langTargetName,
+    translatorName: entry.translatorName,
+    jobRef: entry.jobRef,
+    fileName: entry.fileName
+  };
+
+  document.getElementById('col-source-header').textContent = `Terme (${entry.langSourceName})`;
+  document.getElementById('col-target-header').textContent = `Traduction (${entry.langTargetName})`;
+  renderResults(entry.data, entry.langSourceName, entry.langTargetName);
+}
+
+function deleteFromHistory(e, id) {
+  e.stopPropagation();
+  let history = getHistory().filter(entry => entry.id !== id);
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+  renderHistory();
+}
+
+// Init history on load
+document.addEventListener('DOMContentLoaded', renderHistory);
+</script>
+</body>
+</html>
